@@ -1,0 +1,11 @@
+@layer components {
+  vm-counter {
+    display: inline-block;
+    padding: 1rem;
+
+    &:not(:defined) {
+      background-color: rebeccapurple;
+      cursor: not-allowed;
+    }
+  }
+}

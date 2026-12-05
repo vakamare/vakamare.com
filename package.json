@@ -1,0 +1,31 @@
+{
+  "name": "vakamare.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "lint": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "typecheck": "tsc --noEmit",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/render.ts",
+    "build:html": "node scripts/prerender.ts",
+    "build": "pnpm build:client && pnpm build:server && pnpm build:html",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@kitajs/html": "4.2.13",
+    "@types/node": "26.6.11",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.26.0"
+}
