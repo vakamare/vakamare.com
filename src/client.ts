@@ -1,4 +1,7 @@
+import './styles/fonts.css';
 import './styles/main.css';
+import './styles/reset.css';
+import './styles/tokens.css';
 
 import.meta.glob('./components/**/*.css', { eager: true });
 

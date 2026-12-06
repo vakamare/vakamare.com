@@ -8,7 +8,7 @@ type ManifestChunk = {
   css?: string[];
 };
 
-const devClientTag = '<script type="module" src="/src/client.ts"></script>';
+const devClientTag = '<script src="/src/client.ts" type="module"></script>';
 const distDirectory = resolve('dist');
 const serverEntry = resolve('dist-ssr/render.js');
 
@@ -20,8 +20,8 @@ async function getAssetTags() {
   const entry = manifest['src/client.ts'];
   if (!entry) throw new Error('src/client.ts is missing from the manifest. Did `vite build` run?');
 
-  const css = (entry.css ?? []).map((href) => `<link ref="stylesheet" href="/${href}">`);
-  return [...css, `<script type="module" src="/${entry.file}"></script>`].join('');
+  const css = (entry.css ?? []).map((href) => `<link href="/${href}" ref="stylesheet">`);
+  return [...css, `<script src="/${entry.file}" type="module"></script>`].join('');
 }
 
 function withAssets(html: string, tags: string) {

@@ -4,8 +4,10 @@ import { BaseLayout } from '../layouts/base-layout';
 export default function IndexPage() {
   return (
     <BaseLayout>
-      Vakamare
-      <Counter />
+      <div class={['content']}>
+        Vakamare
+        <Counter />
+      </div>
     </BaseLayout>
   );
 }

@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'Nebula Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./fonts/NebulaSans-Book.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nebula Sans';
+  font-style: italic;
+  font-weight: 400;
+  src: url('./fonts/NebulaSans-BookItalic.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nebula Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url('./fonts/NebulaSans-Medium.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nebula Sans';
+  font-style: italic;
+  font-weight: 500;
+  src: url('./fonts/NebulaSans-MediumItalic.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nebula Sans';
+  font-style: normal;
+  font-weight: 600;
+  src: url('./fonts/NebulaSans-Semibold.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nebula Sans';
+  font-style: italic;
+  font-weight: 600;
+  src: url('./fonts/NebulaSans-SemiboldItalic.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  src: url('./fonts/PlusJakartaSans-Variable.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 200 800;
+  src: url('./fonts/PlusJakartaSans-VariableItalic.woff2') format('woff2');
+  font-display: swap;
+}

@@ -1,0 +1,48 @@
+@layer tokens {
+  :root {
+    /* Neutral Primitives */
+    --vm-ink: oklch(0.274 0.038 227.5);
+    --vm-sailcloth: oklch(0.977 0.007 80.7);
+    --vm-white: oklch(1 0 0);
+
+    /* Brand Colors */
+    --vm-petrol: oklch(0.414 0.071 226.3);
+    --vm-marigold: oklch(0.776 0.133 73.4);
+
+    /* Decorative Colors */
+    --vm-coral: oklch(0.65 0.13 33);
+    --vm-sea-green: oklch(0.65 0.11 158);
+    --vm-sky: oklch(0.65 0.11 240);
+
+    /* Surfaces */
+    --vm-surface: var(--vm-sailcloth);
+    --vm-surface-raised: var(--vm-white);
+    --vm-surface-sunken: oklch(from var(--vm-sailcloth) calc(l - 0.03) calc(c + 0.005) h);
+    --vm-surface-inverse: var(--vm-ink);
+
+    /* Foregrounds */
+    --vm-text: var(--vm-ink);
+    --vm-text-muted: oklch(from var(--vm-ink) calc(l + 0.2) c h);
+    --vm-text-on-accent: var(--vm-ink);
+    --vm-text-inverse: var(--vm-sailcloth);
+
+    /* Borders */
+    --vm-border: oklch(from var(--vm-ink) l c h / 12%);
+    --vm-border-strong: oklch(from var(--vm-ink) l c h / 55%);
+    --vm-focus-ring: var(--vm-petrol);
+
+    /* Overlays */
+    --vm-overlay-hover: oklch(from var(--vm-ink) l c h / 6%);
+    --vm-overlay-active: oklch(from var(--vm-ink) l c h / 10%);
+
+    --accent: var(--vm-marigold);
+  }
+
+  [vm-accented] {
+    --vm-accent-bg: var(--accent);
+    --vm-accent-bg-hover: oklch(from var(--accent) calc(l - 0.05) c h);
+    --vm-accent-bg-active: oklch(from var(--accent) calc(l - 0.1) c h);
+    --vm-accent-bg-subtle: color-mix(in oklab, var(--accent) 18%, var(--vm-surface));
+    --vm-accent-fg: oklch(from var(--accent) calc(l - 0.25) calc(c * 0.8) h);
+  }
+}
