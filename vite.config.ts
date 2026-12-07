@@ -9,6 +9,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     ? {
         outDir: 'dist-ssr',
         copyPublicDir: false,
+        ssrEmitAssets: true,
       }
     : {
         outDir: 'dist',

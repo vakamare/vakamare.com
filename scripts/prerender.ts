@@ -1,4 +1,5 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type * as RenderModule from '../src/render';
@@ -10,6 +11,7 @@ type ManifestChunk = {
 
 const devClientTag = '<script src="/src/client.ts" type="module"></script>';
 const distDirectory = resolve('dist');
+const serverAssetsDirectory = resolve('dist-ssr/assets');
 const serverEntry = resolve('dist-ssr/render.js');
 
 async function getAssetTags() {
@@ -52,3 +54,10 @@ await write(join(distDirectory, '404.html'), withAssets(notFound.html, tags));
 console.log(`✓ /404.html`);
 
 await rm(join(distDirectory, '.vite'), { recursive: true, force: true });
+
+if (existsSync(serverAssetsDirectory)) {
+  await cp(serverAssetsDirectory, join(distDirectory, 'assets'), {
+    filter: (src) => !src.endsWith('.js'),
+    recursive: true,
+  });
+}
