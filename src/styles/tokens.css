@@ -19,6 +19,7 @@
     --vm-surface-raised: var(--vm-white);
     --vm-surface-sunken: oklch(from var(--vm-sailcloth) calc(l - 0.03) calc(c + 0.005) h);
     --vm-surface-inverse: var(--vm-ink);
+    --vm-surface-sea: oklch(from var(--vm-petrol) 0.94 0.02 h);
 
     /* Foregrounds */
     --vm-text: var(--vm-ink);

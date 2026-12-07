@@ -45,7 +45,8 @@
 
     .mark {
       display: none;
-      fill: var(--vm-accent-bg-subtle);
+      /* fill: var(--vm-accent-bg-subtle); */
+      fill: var(--vm-sailcloth);
     }
 
     @media (prefers-reduced-motion: no-preference) {

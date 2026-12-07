@@ -24,7 +24,7 @@
       [content-start] minmax(0, 75rem)
       [content-end] 2dvw
       [bleed-end] 1fr
-      [fullwidth-start] 1rem
+      [fullwidth-end] 1rem
       [edge-end];
 
     & > * {
@@ -42,6 +42,16 @@
       display: grid;
       grid-template-columns: 9.5rem minmax(0, 1fr) 9.5rem;
     }
+  }
+
+  .sea {
+    --wave-h: 6rem;
+    background-color: var(--vm-surface-sea);
+    display: grid;
+    grid-column: edge;
+    grid-template-columns: subgrid;
+    margin-block-start: var(--wave-h);
+    position: relative;
   }
 }
 
