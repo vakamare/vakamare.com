@@ -1,0 +1,65 @@
+@layer components {
+  .hero {
+    padding-block: 1.5rem;
+
+    @media (width >= 40rem) {
+      display: grid;
+      min-height: 60dvh;
+      place-items: center;
+    }
+  }
+
+  .showcase {
+    --rise: 0.15; /* vertical distance */
+    --step: 0.5625; /* horizontal distance */
+    --w-min: 16rem;
+    --w: clamp(var(--w-min), 45svw, 35rem);
+
+    display: grid;
+    grid-template-columns: repeat(3, calc(var(--w) * var(--step)));
+    justify-content: unsafe center;
+    padding-block: calc(var(--w) * (0.14 + var(--rise)));
+    perspective: calc(var(--w) * 2);
+
+    @media (orientation: landscape) {
+      --w-min: min(30rem, 100svh);
+    }
+
+    @media (width < 40rem) {
+      --rise: 0.3;
+      --step: 0.28;
+      --w: 72svw;
+    }
+
+    .plane {
+      display: grid;
+      grid-template-columns: 100%;
+      justify-items: unsafe center;
+      translate: 0 calc((var(--i) - 1) * var(--rise) * var(--w));
+      transform: rotateX(12deg) rotateZ(-12deg);
+      transform-style: preserve-3d;
+
+      &:nth-child(1) {
+        --i: 0;
+      }
+      &:nth-child(2) {
+        --i: 1;
+      }
+      &:nth-child(3) {
+        --i: 2;
+      }
+    }
+
+    img {
+      --z: calc(var(--i) * 0.02);
+
+      box-shadow: 0 calc(var(--w) * (var(--z) * 0.35 + 0.015)) calc(var(--w) * (var(--z) * 0.6 + 0.03)) -0.5rem
+        oklch(from var(--vm-ink) l c h / 30%);
+      border-radius: 0.5rem;
+      height: auto;
+      max-width: none;
+      translate: 0 0 calc(var(--z) * var(--w));
+      width: var(--w);
+    }
+  }
+}

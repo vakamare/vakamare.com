@@ -3,10 +3,12 @@
     background-color: var(--vm-surface);
     color: var(--vm-text);
     font-family: 'Nebula Sans';
+    font-feature-settings: 'ss02', 'ss03';
   }
 
   :is(h1, h2, h3, h4, h5, h6) {
     font-family: 'Plus Jakarta Sans';
+    font-feature-settings: normal;
   }
 }
 
@@ -18,8 +20,10 @@
     grid-template-columns:
       [edge-start] 1rem
       [fullwidth-start] 1fr
+      [bleed-start] 2dvw
       [content-start] minmax(0, 75rem)
-      [content-end] 1fr
+      [content-end] 2dvw
+      [bleed-end] 1fr
       [fullwidth-start] 1rem
       [edge-end];
 
@@ -33,21 +37,6 @@
   .navbar {
     height: 4rem;
 
-    nav {
-      display: flex;
-      font-size: 0.875rem;
-      font-weight: 500;
-      justify-self: center;
-      letter-spacing: 0.01em;
-      line-height: calc(20 / 14);
-      margin-block-start: 0.25rem;
-      text-transform: uppercase;
-
-      a {
-        padding: 0.375rem 1rem;
-      }
-    }
-
     .content {
       align-items: center;
       display: grid;
@@ -56,8 +45,57 @@
   }
 }
 
+@layer components {
+  .hero-text {
+    display: grid;
+    gap: 2rem;
+    grid-column: content;
+    margin-block-end: 2rem;
+    max-width: 80dvw;
+
+    h1 {
+      font-family: 'Nebula Sans';
+      font-feature-settings: 'ss02', 'ss03';
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      max-width: 20ch;
+    }
+
+    @media (width > 40rem) {
+      margin-block-end: 5dvh;
+
+      h1 {
+        font-size: 3.5rem;
+      }
+    }
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    line-height: 1.5;
+
+    @media (width > 40rem) {
+      font-size: 1.3125rem;
+    }
+  }
+}
+
 @layer utils {
+  .bleed {
+    grid-column: bleed;
+  }
+
   .content {
-    grid-column: content-start / content-end;
+    grid-column: content;
+  }
+
+  .edge {
+    grid-column: edge;
+  }
+
+  .fullwidth {
+    grid-column: fullwidth;
   }
 }

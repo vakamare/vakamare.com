@@ -10,25 +10,22 @@ export const BaseLayout = ({ children, head, meta = {} }: PropsWithChildren<{ he
     <html lang="en">
       <head>
         <link href={path} rel="canonical" />
-        <meta charset="utf-8"></meta>
-        <meta content="width=device-width, initial-scale=1" name="viewport"></meta>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
         {meta.description && <meta name="description">{meta.description}</meta>}
         <title>{meta.title ? `${meta.title} – Vakamare` : 'Vakamare'}</title>
 
         <style>@layer reset, tokens, base, layout, components, utils;</style>
         {head}
-        <script src="/src/client.ts" type="module"></script>
+        <script src="/src/client.ts" type="module" />
       </head>
 
       <body>
-        <header class={['navbar']}>
-          <div class={['container', 'content']}>
+        <header class="navbar">
+          <div class="container content">
             <Wordmark />
 
-            <nav>
-              <a>About</a>
-              <a>Projects</a>
-            </nav>
+            <nav></nav>
 
             <div style={{ justifySelf: 'flex-end' }}>
               <div
