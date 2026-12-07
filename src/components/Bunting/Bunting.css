@@ -1,0 +1,67 @@
+@layer components {
+  vm-bunting {
+    &,
+    & svg {
+      display: block;
+    }
+
+    .flags {
+      & > * {
+        fill: var(--accent);
+      }
+
+      & > :nth-child(4n + 1) .band,
+      & > :nth-child(4n + 2) .dot,
+      & > :nth-child(4n + 3) .square {
+        display: initial;
+      }
+
+      & > :nth-child(5n + 1) {
+        --accent: var(--vm-petrol);
+      }
+
+      & > :nth-child(5n + 2) {
+        --accent: var(--vm-marigold);
+      }
+
+      & > :nth-child(5n + 3) {
+        --accent: var(--vm-coral);
+      }
+
+      & > :nth-child(5n + 4) {
+        --accent: var(--vm-sea-green);
+      }
+
+      & > :nth-child(5n + 5) {
+        --accent: var(--vm-sky);
+      }
+    }
+
+    .line {
+      fill: none;
+      stroke: var(--vm-border-strong);
+      stroke-width: 1.5;
+    }
+
+    .mark {
+      display: none;
+      fill: var(--vm-accent-bg-subtle);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sway {
+        animation: sway 2.4s ease-in-out infinite alternate;
+        animation-delay: calc(var(--i, 0) * -0.18s);
+      }
+    }
+  }
+
+  @keyframes sway {
+    from {
+      rotate: -3deg;
+    }
+    to {
+      rotate: 3deg;
+    }
+  }
+}
