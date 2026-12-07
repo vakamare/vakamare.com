@@ -22,7 +22,7 @@ async function getAssetTags() {
   const entry = manifest['src/client.ts'];
   if (!entry) throw new Error('src/client.ts is missing from the manifest. Did `vite build` run?');
 
-  const css = (entry.css ?? []).map((href) => `<link href="/${href}" ref="stylesheet">`);
+  const css = (entry.css ?? []).map((href) => `<link href="/${href}" rel="stylesheet">`);
   return [...css, `<script src="/${entry.file}" type="module"></script>`].join('');
 }
 
